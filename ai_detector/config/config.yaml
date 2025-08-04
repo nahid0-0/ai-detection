@@ -1,0 +1,139 @@
+# AI Detection System Configuration
+
+# Data Configuration
+data:
+  raw_data_path: "data/raw"
+  processed_data_path: "data/processed"
+  datasets_path: "data/datasets"
+  
+  # Image processing
+  target_resolution: [512, 512]
+  multi_scale_resolutions: [[256, 256], [1024, 1024]]
+  normalization: "imagenet"  # or "custom"
+  
+  # Dataset splitting
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  
+  # Data augmentation
+  augmentation:
+    rotation_range: 5
+    brightness_range: 0.1
+    contrast_range: 0.1
+    horizontal_flip: false
+
+# Model Configuration
+model:
+  # Deep learning backbone
+  backbone: "efficientnet_b4"  # or "resnet50", "vggface"
+  feature_dim: 4096
+  
+  # Transfer learning
+  freeze_layers: 10
+  learning_rate: 0.001
+  fine_tune_lr: 0.0001
+  
+  # Classifier
+  classifier: "xgboost"  # or "lightgbm", "random_forest", "svm"
+  
+  # Ensemble
+  ensemble_method: "weighted_voting"
+  ensemble_weights: [0.4, 0.3, 0.2, 0.1]
+
+# Feature Extraction
+features:
+  # Deep learning features
+  deep_learning:
+    extract_layers: ["layer4", "layer3"]
+    pooling: "global_average"
+    normalize: true
+  
+  # Forensic features
+  forensic:
+    noise_estimation: true
+    texture_analysis: true
+    frequency_analysis: true
+    spatial_consistency: true
+    biometric_analysis: true
+    metadata_analysis: true
+    
+    # Feature dimensions
+    noise_features: 500
+    texture_features: 800
+    frequency_features: 600
+    spatial_features: 400
+    biometric_features: 300
+    metadata_features: 200
+
+# Training Configuration
+training:
+  batch_size: 32
+  epochs: 100
+  early_stopping_patience: 10
+  
+  # Optimization
+  optimizer: "adam"
+  scheduler: "cosine_annealing"
+  
+  # Regularization
+  weight_decay: 0.0001
+  dropout: 0.3
+  
+  # Cross-validation
+  cv_folds: 5
+  
+  # Hyperparameter optimization
+  optimization:
+    method: "optuna"
+    n_trials: 100
+    timeout: 3600
+
+# Evaluation Configuration
+evaluation:
+  metrics: ["accuracy", "precision", "recall", "f1", "auc", "eer"]
+  
+  # Robustness testing
+  robustness:
+    compression_qualities: [50, 70, 90]
+    noise_levels: [0.01, 0.05, 0.1]
+    resolutions: [[256, 256], [512, 512], [1024, 1024]]
+  
+  # Cross-generator evaluation
+  leave_one_generator_out: true
+
+# Deployment Configuration
+deployment:
+  # API settings
+  api:
+    host: "0.0.0.0"
+    port: 8000
+    workers: 4
+    
+  # Performance
+  inference:
+    batch_size: 16
+    timeout: 30
+    
+  # Caching
+  cache:
+    enabled: true
+    ttl: 3600
+    
+  # Monitoring
+  monitoring:
+    enabled: true
+    metrics_interval: 60
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/ai_detector.log"
+  
+# Paths
+paths:
+  models: "models"
+  checkpoints: "models/checkpoints"
+  logs: "logs"
+  results: "evaluation/results" 

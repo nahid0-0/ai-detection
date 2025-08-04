@@ -1,0 +1,32 @@
+# Development Configuration for AI Detection Pipeline
+# Optimized settings for development and testing
+
+# Override default settings for development
+data_processing:
+  batch_size: 8             # Smaller batch size for development
+  num_workers: 2            # Fewer workers for development
+  memory_limit_gb: 4.0      # Lower memory limit for development
+
+feature_extraction:
+  deep_features:
+    batch_size: 4           # Smaller batch size for development
+  
+  forensic_features:
+    batch_size: 4           # Smaller batch size for development
+    num_workers: 1          # Single worker for development
+
+quality_assurance:
+  performance:
+    log_interval: 10        # More frequent logging for development
+    save_progress_interval: 50  # More frequent progress saving
+    memory_check_interval: 10   # More frequent memory checks
+
+logging:
+  level: "DEBUG"            # More verbose logging for development
+  log_to_file: true
+  log_file: "logs/development.log"
+
+system:
+  max_cpu_percent: 60       # Lower CPU usage for development
+  max_memory_percent: 60    # Lower memory usage for development
+  checkpoint_interval: 100  # More frequent checkpointing for development

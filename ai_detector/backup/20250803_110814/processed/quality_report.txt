@@ -1,0 +1,16 @@
+=== DATASET QUALITY ASSESSMENT REPORT ===
+
+
+REAL_IMAGES:
+  Valid images: 827
+  Invalid images: 0
+  Duplicate groups: 1
+  Average dimensions: 963x792
+  Size range: 576x260 to 1024x1024
+
+AI_IMAGES:
+  Valid images: 1363
+  Invalid images: 0
+  Duplicate groups: 2
+  Average dimensions: 718x892
+  Size range: 450x225 to 4480x6720

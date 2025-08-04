@@ -1,0 +1,145 @@
+# Default Configuration for AI Detection Pipeline
+# This file contains all default parameters for the pipeline
+
+# Data Processing Configuration
+data_processing:
+  # Image preprocessing settings
+  target_size: [512, 512]  # Target image dimensions [width, height]
+  crop_strategy: "center"   # Options: center, smart, resize
+  output_format: "PNG"      # Output image format
+  quality: 95               # JPEG quality (if using JPEG format)
+  normalize: false          # Whether to normalize pixel values during preprocessing
+  
+  # Batch processing settings
+  batch_size: 32            # Number of images to process in parallel
+  num_workers: 4            # Number of worker processes
+  memory_limit_gb: 8.0      # Memory limit for processing
+  
+  # Dataset splitting
+  train_ratio: 0.70         # Training set ratio
+  val_ratio: 0.15           # Validation set ratio
+  test_ratio: 0.15          # Test set ratio
+  random_seed: 42           # Random seed for reproducible splits
+  stratify: true            # Whether to maintain class balance in splits
+
+# Feature Extraction Configuration
+feature_extraction:
+  # Deep learning features
+  deep_features:
+    model_name: "efficientnet_b4"
+    feature_layers: ["features.5", "features.7", "classifier"]
+    batch_size: 16
+    device: "auto"          # Options: auto, cuda, cpu
+    normalize_features: true
+    
+  # Forensic features
+  forensic_features:
+    enabled_features: ["noise", "texture", "frequency", "edge", "color", "metadata"]
+    
+    # Noise analysis settings
+    noise:
+      wavelet_type: "db1"
+      wavelet_levels: 3
+      local_window_size: 3
+    
+    # Texture analysis settings
+    texture:
+      lbp_radius: 3
+      lbp_n_points: 24
+      glcm_distances: [1, 2, 3]
+      glcm_angles: [0, 45, 90, 135]
+      gabor_frequencies: [0.1, 0.3, 0.5]
+      gabor_angles: [0, 45, 90, 135]
+    
+    # Frequency analysis settings
+    frequency:
+      fft_high_freq_radius_ratio: 0.25
+      dct_block_size: 8
+    
+    # Edge analysis settings
+    edge:
+      sobel_kernel_size: 3
+      canny_low_threshold: 50
+      canny_high_threshold: 150
+      laplacian_kernel_size: 3
+    
+    # Color analysis settings
+    color:
+      histogram_bins: 256
+      color_spaces: ["RGB"]
+    
+    # Processing settings
+    batch_size: 8
+    num_workers: 2
+    validate_features: true
+
+# Quality Assurance Configuration
+quality_assurance:
+  # Image validation settings
+  image_validation:
+    min_width: 64
+    min_height: 64
+    max_file_size_mb: 50
+    allowed_formats: ["JPEG", "PNG", "JPG"]
+    check_corruption: true
+    contrast_threshold: 5.0
+  
+  # Feature validation settings
+  feature_validation:
+    check_nan: true
+    check_infinite: true
+    outlier_detection: true
+    outlier_threshold: 3.0  # Standard deviations for outlier detection
+  
+  # Performance monitoring
+  performance:
+    log_interval: 100       # Log progress every N items
+    save_progress_interval: 500  # Save progress every N items
+    memory_check_interval: 50    # Check memory usage every N items
+    max_memory_usage: 0.8   # Maximum memory usage ratio (0.0-1.0)
+
+# Logging Configuration
+logging:
+  level: "INFO"             # Options: DEBUG, INFO, WARNING, ERROR
+  format: "json"            # Options: json, text
+  log_to_file: true
+  log_file: "logs/pipeline.log"
+  max_log_size_mb: 100
+  backup_count: 5
+
+# Paths Configuration
+paths:
+  # Data directories
+  raw_data: "data/raw"
+  processed_data: "data/processed"
+  datasets: "data/datasets"
+  
+  # Feature directories
+  features: "features"
+  deep_features: "features/deep_learning"
+  forensic_features: "features/forensic"
+  
+  # Output directories
+  reports: "reports"
+  logs: "logs"
+  checkpoints: "checkpoints"
+  
+  # Temporary directories
+  temp: "temp"
+  cache: "cache"
+
+# System Configuration
+system:
+  # Resource limits
+  max_cpu_percent: 80       # Maximum CPU usage percentage
+  max_memory_percent: 80    # Maximum memory usage percentage
+  
+  # Error handling
+  max_retries: 3            # Maximum number of retries for failed operations
+  retry_delay: 1.0          # Delay between retries in seconds
+  continue_on_error: true   # Whether to continue processing when errors occur
+  
+  # Checkpointing
+  enable_checkpointing: true
+  checkpoint_interval: 1000  # Save checkpoint every N processed items
+  auto_resume: true         # Automatically resume from last checkpoint
